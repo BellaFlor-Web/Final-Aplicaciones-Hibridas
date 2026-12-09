@@ -2,6 +2,19 @@
 
 Blog de publicaciones de una iglesia. Es el Final de Aplicaciones Híbridas.
 
+## El sitio publicado
+
+| | |
+| ----- | ----------------------------------------------------------- |
+| Sitio | https://bellaflor-web.github.io/Final-Aplicaciones-Hibridas/ |
+| API   | https://final-aplicaciones-hibridas-back.vercel.app          |
+
+El front se publica en GitHub Pages con `.github/workflows/deploy.yml`, que en cada push a `main` compila `front/` y sube `front/dist` a la rama `gh-pages`. La API corre en Vercel.
+
+La URL de la API se hornea en el front al compilar, con `VITE_API_URL`, que define ese workflow. El `front/.env` solo se usa en desarrollo.
+
+Las rutas de la API que piden sesión, como `/api/auth/yo`, responden 401 si se abren en el navegador, porque la barra de direcciones no manda el token. Las públicas sí se pueden abrir directo: `/api/posts` y `/api/eventos`.
+
 ## De qué trata
 
 Es el sitio de una comunidad de iglesia. Los miembros cuentan lo que pasa en la iglesia y anuncian sus actividades.
@@ -20,6 +33,8 @@ Un usuario con sesión puede hacer lo mismo y además:
 - Modificar o borrar sus publicaciones y sus eventos. No puede tocar los de otro usuario.
 - Mandar sus publicaciones a la papelera y restaurarlas.
 - Modificar su perfil: nombre, foto y descripción.
+
+Una cuenta administradora entra además al backoffice, en `/admin`, donde ve, crea, edita y elimina las tres entidades, gestiona las cuentas y revisa las papeleras.
 
 - `back/`: API REST en Express 5 y MongoDB. Usa el puerto 3333.
 - `front/`: SPA en React 19, Vite 8 y Tailwind 4. Usa el puerto 5173.
@@ -68,7 +83,7 @@ cd front && npm run dev
 
 Después abra `http://localhost:5173`.
 
-Para crear una publicación, regístrese en `/registro`. Los usuarios que vienen del TP1 no tienen email ni contraseña. Por eso sus publicaciones solo se pueden leer.
+Para crear una publicación, regístrese en `/registro`.
 
 ## Otros comandos
 
