@@ -1,0 +1,52 @@
+# Compila el front y lo publica en GitHub Pages, apuntando a la API que corre en Vercel.
+# El sitio queda en https://bellaflor-web.github.io/Final-Aplicaciones-Hibridas/
+name: Publicar el front en GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  # Permite relanzarlo a mano desde la pestana Actions, sin tener que hacer un commit
+  workflow_dispatch:
+
+# El GITHUB_TOKEN por defecto es de solo lectura. Sin esto, la publicacion corta con 403
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+
+      - name: Instalar las dependencias del front
+        working-directory: front
+        run: npm ci
+
+      - name: Compilar
+        working-directory: front
+        # La URL del back se hornea en el bundle al compilar, no se lee al abrir la pagina.
+        # Si falta, api.service.js cae en http://localhost:3333 y el sitio publicado le pide
+        # los datos a la maquina de quien lo abre. Es una URL publica, no un secreto.
+        env:
+          VITE_API_URL: https://final-aplicaciones-hibridas-back.vercel.app
+        run: npm run build
+
+      - name: Copiar index.html a 404.html
+        # Pages no tiene reescrituras: una ruta interna como /admin/usuarios no existe como
+        # archivo, asi que Pages sirve 404.html. Si ese archivo es la propia aplicacion, React
+        # arranca, lee la URL y dibuja la pantalla que corresponde, sin cambiar la direccion.
+        run: cp front/dist/index.html front/dist/404.html
+
+      - name: Publicar en la rama gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # El compilado, no el codigo fuente
+          publish_dir: ./front/dist

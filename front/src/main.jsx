@@ -33,6 +33,13 @@ import AdminUsuarioDetalle from "./pages/AdminUsuarioDetalle.jsx";
 import AdminUsuarioEditar from "./pages/AdminUsuarioEditar.jsx";
 import UsuarioNuevo from "./pages/UsuarioNuevo.jsx";
 
+// El router tiene que saber que el sitio cuelga de un subdirectorio, o buscaria
+// /admin/usuarios en vez de /Final-Aplicaciones-Hibridas/admin/usuarios y no encontraria
+// ninguna ruta. BASE_URL la pone Vite: es "/" en desarrollo y la base de arriba al compilar,
+// asi una misma aplicacion funciona en los dos lados. Se le saca la barra final porque
+// react-router espera el prefijo sin ella.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -103,7 +110,7 @@ const router = createBrowserRouter([
       { path: "perfil/editar", element: <PerfilEditar base="/admin/perfil" /> },
     ],
   },
-]);
+], { basename: BASE });
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

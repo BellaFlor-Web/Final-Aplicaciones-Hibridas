@@ -1,7 +1,7 @@
 {
-  "name": "sosa-bella-ah-tp1",
+  "name": "sosa-bella-ah-tp2-back",
   "version": "1.0.0",
-  "description": "Parcial 1 Aplicaciones Hibridas cuarto cuatrimestre turno noche 2026",
+  "description": "API REST del parcial 2 de Aplicaciones Hibridas, cuarto cuatrimestre turno noche 2026",
   "license": "ISC",
   "author": "Bella Sosa",
   "main": "main.js",
