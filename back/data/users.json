@@ -1,0 +1,26 @@
+[
+  {
+    "_id": { "$oid": "650000000000000000000001" },
+    "name": "María González",
+    "photo": "https://picsum.photos/200",
+    "description": "Líder del grupo de jóvenes. Apasionada por la música y la organización de eventos comunitarios."
+  },
+  {
+    "_id": { "$oid": "650000000000000000000002" },
+    "name": "Carlos Rodríguez",
+    "photo": "https://picsum.photos/201",
+    "description": "Coordinador de retiros para matrimonios y encargado de la comunicación digital."
+  },
+  {
+    "_id": { "$oid": "650000000000000000000003" },
+    "name": "Ana Silva",
+    "photo": "https://picsum.photos/202",
+    "description": "Coordinadora de educación comunitaria. Apasionada por la enseñanza de idiomas y la integración."
+  },
+  {
+    "_id": { "$oid": "650000000000000000000004" },
+    "name": "David Gómez",
+    "photo": "https://picsum.photos/203",
+    "description": "Director del equipo multimedia. Se encarga de las transmisiones, el sonido y la cobertura visual de los eventos."
+  }
+]

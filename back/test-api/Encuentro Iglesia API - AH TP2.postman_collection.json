@@ -1,0 +1,919 @@
+{
+  "info": {
+    "_postman_id": "cd2641fd-a9d2-4e1f-ae65-5778065ed8d8",
+    "name": "Encuentro Iglesia API - AH TP2",
+    "description": "Coleccion para probar la API. Orden sugerido: registro, login (guarda el token en la variable {{token}}) y despues el CRUD de publicaciones y de eventos. Las rutas protegidas mandan Authorization: Bearer {{token}}. Leer es publico. Las rutas de administrador piden iniciar sesion con una cuenta que tenga rol admin (scripts/hacer-admin.js crea la primera).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3333",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otroUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "eventoId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticacion",
+      "item": [
+        {
+          "name": "Registro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/registro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "registro"
+              ]
+            },
+            "description": "Crea un usuario. Responde 201 con el usuario sin la contrasena, o 409 si el email ya existe.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pedro Gonzales\",\n  \"email\": \"pedro@ejemplo.com\",\n  \"password\": \"secreto123\",\n  \"photo\": \"https://picsum.photos/seed/pedro/200/200\",\n  \"description\": \"Coordinador de actividades comunitarias y proyectos sociales.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Devuelve el usuario y el token. El script de test guarda el token en {{token}} y el id en {{userId}}. Responde 401 si los datos no coinciden.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pedro@ejemplo.com\",\n  \"password\": \"secreto123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login correcto\", () => pm.response.to.have.status(200));",
+                  "const datos = pm.response.json();",
+                  "if (datos.token) pm.collectionVariables.set(\"token\", datos.token);",
+                  "if (datos._id) pm.collectionVariables.set(\"userId\", datos._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Yo (usuario de la sesion)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/yo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "yo"
+              ]
+            },
+            "description": "Pide token. Devuelve el usuario desde la base, sin la contrasena: _id, name, email, photo, description y creadoEn."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Publicaciones",
+      "item": [
+        {
+          "name": "Listar publicaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ]
+            },
+            "description": "Lista las publicaciones que no estan en la papelera.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar por seccion y etiqueta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts?section=general&tags=comunidad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "section",
+                  "value": "general",
+                  "description": "general, jovenes, matrimonios, educacion o multimedia"
+                },
+                {
+                  "key": "tags",
+                  "value": "comunidad",
+                  "description": "Una etiqueta"
+                }
+              ]
+            },
+            "description": "Filtra con los parametros section y tags.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear publicacion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ]
+            },
+            "description": "Pide token. El autor sale del token, no del cuerpo. El script de test guarda el id en {{postId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taller de Jovenes\",\n  \"description\": \"Encuentro semanal para jovenes con charlas, musica y merienda compartida.\",\n  \"link\": \"https://encuentroiglesia.com/\",\n  \"img\": \"https://picsum.photos/seed/taller/600/400\",\n  \"section\": \"jovenes\",\n  \"tags\": [\n    \"jovenes\",\n    \"comunidad\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Publicacion creada\", () => pm.response.to.have.status(201));",
+                  "const datos = pm.response.json();",
+                  "if (datos._id) pm.collectionVariables.set(\"postId\", datos._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener publicacion por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Devuelve una publicacion con su autor.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modificar publicacion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor (403 si no). Todos los campos son opcionales, pero tiene que venir alguno.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taller de Jovenes (nuevo horario)\",\n  \"description\": \"El encuentro semanal para jovenes pasa a los sabados a las 18 horas.\",\n  \"tags\": \"jovenes,comunidad,sabado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quitar link e imagen",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor. Un link o img vacio (\"\") borra ese campo de la publicacion.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"link\": \"\",\n  \"img\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enviar a la papelera",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor. Con { eliminado: true } manda la publicacion a la papelera.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eliminado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver mi papelera",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/papelera",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "papelera"
+              ]
+            },
+            "description": "Pide token. Lista las publicaciones del usuario del token que estan en la papelera."
+          },
+          "response": []
+        },
+        {
+          "name": "Ver la papelera de todos (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/papelera/todas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "papelera",
+                "todas"
+              ]
+            },
+            "description": "Pide token de administrador: inicia sesion con una cuenta con rol admin para que {{token}} sea el suyo. Sin token responde 401 y con el de un usuario comun, 403. Lista las publicaciones en la papelera de cualquier autor, cada una con su autor en user (null si la cuenta ya no existe)."
+          },
+          "response": []
+        },
+        {
+          "name": "Restaurar de la papelera",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor. Con { eliminado: false } saca la publicacion de la papelera.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eliminado\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar publicacion",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor. Borra la publicacion para siempre."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Eventos",
+      "item": [
+        {
+          "name": "Listar eventos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ]
+            },
+            "description": "Lista los eventos ordenados por fecha, el mas proximo primero.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear evento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eventos"
+              ]
+            },
+            "description": "Pide token. El autor sale del token. fecha acepta \"YYYY-MM-DDTHH:mm\" o ISO. El script de test guarda el id en {{eventoId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fogon de Fin de Año\",\n  \"description\": \"Encuentro al aire libre con musica, testimonios y comida compartida.\",\n  \"fecha\": \"2026-12-28T20:30\",\n  \"lugar\": \"Patio de la iglesia\",\n  \"img\": \"https://picsum.photos/seed/fogon/600/400\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Evento creado\", () => pm.response.to.have.status(201));",
+                  "const datos = pm.response.json();",
+                  "if (datos._id) pm.collectionVariables.set(\"eventoId\", datos._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener evento por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventos/{{eventoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "{{eventoId}}"
+              ]
+            },
+            "description": "Devuelve el evento con su autor, sin contrasena ni email. Responde 404 si no existe.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modificar evento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventos/{{eventoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "{{eventoId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor. Todos los campos son opcionales.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lugar\": \"Salon principal de la iglesia\",\n  \"fecha\": \"2026-12-29T21:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quitar imagen del evento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventos/{{eventoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "{{eventoId}}"
+              ]
+            },
+            "description": "Un img vacio (\"\") borra la imagen del evento.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"img\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar evento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/eventos/{{eventoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eventos",
+                "{{eventoId}}"
+              ]
+            },
+            "description": "Pide token y ser el autor. Borra el evento para siempre. Los eventos no tienen papelera."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Pide token de administrador. Sin token responde 401 y con el token de un usuario comun, 403. Lista las cuentas activas sin la contrasena."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar cuentas dadas de baja",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users?estado=bajas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "bajas"
+                }
+              ]
+            },
+            "description": "Pide token de administrador. estado puede ser activas, bajas o todas. Otro valor responde 400."
+          },
+          "response": []
+        },
+        {
+          "name": "Publicaciones de un usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}",
+                "posts"
+              ]
+            },
+            "description": "Lista las publicaciones del usuario. {{userId}} lo guarda el login.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eventos de un usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/eventos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}",
+                "eventos"
+              ]
+            },
+            "description": "Lista los eventos del usuario. {{userId}} lo guarda el login. Responde 404 si el usuario no existe.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver un usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Lectura publica. Devuelve el usuario sin la contrasena. Responde 404 si no existe o esta dado de baja.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modificar mi perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Pide token y que {{userId}} sea el usuario del token, si no responde 403. Acepta name, photo y description. Devuelve el usuario sin la contrasena.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pedro Gonzales\",\n  \"photo\": \"https://picsum.photos/seed/pedro/200\",\n  \"description\": \"Colaboro con el grupo de jovenes y con la banda.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quitar mi foto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Una photo vacia (\"\") borra la foto del perfil.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"photo\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar mi cuenta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Pide token y que {{userId}} sea el usuario del token, si no responde 403. Un administrador puede dar de baja cualquier cuenta. Da de baja la cuenta: manda sus publicaciones a la papelera y borra sus eventos. Despues el login falla."
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar el rol de un usuario",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{otroUserId}}/rol",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{otroUserId}}",
+                "rol"
+              ]
+            },
+            "description": "Pide token de administrador. {{otroUserId}} es el id de otra cuenta: sobre uno mismo responde 403. Con rol admin lo hace administrador y con rol usuario le quita el rol. El cambio llega cuando esa cuenta inicia sesion de nuevo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

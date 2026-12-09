@@ -1,0 +1,252 @@
+[
+  {
+    "_id": { "$oid": "660000000000000000000001" },
+    "name": "Reunión Anual de la Congregación",
+    "description": "Presentación de los objetivos y visión para el próximo año.",
+    "tags": ["comunidad", "evento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/201",
+    "section": "general",
+    "userId": { "$oid": "6aab4fcc70ee61c168adafe0" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000002" },
+    "name": "Cenas Solidarias de Invierno",
+    "description": "Campaña para preparar y repartir viandas a personas en situación de calle.",
+    "tags": ["comunidad", "relaciones"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/202",
+    "section": "general",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000003" },
+    "name": "Jornada de Mantenimiento del Templo",
+    "description": "Sábado de trabajo voluntario para pintar y arreglar nuestras instalaciones.",
+    "tags": ["comunidad", "evento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/203",
+    "section": "general",
+    "userId": { "$oid": "6aaaf6c5d5f05a7bbb9160fc" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000004" },
+    "name": "Culto Especial de Acción de Gracias",
+    "description": "Una noche para compartir testimonios y agradecer por el mes.",
+    "tags": ["evento", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/204",
+    "section": "general",
+    "userId": { "$oid": "650000000000000000000004" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000005" },
+    "name": "Anuncio de Nuevos Horarios",
+    "description": "Actualización de los horarios de todas las reuniones semanales.",
+    "tags": ["comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/205",
+    "section": "general",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000006" },
+    "name": "Retiro de Verano",
+    "description": "Tres días de desconexión, naturaleza y amistad para adolescentes y jóvenes.",
+    "tags": ["evento", "relaciones", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/206",
+    "section": "jovenes",
+    "userId": { "$oid": "6aaaf6c5d5f05a7bbb9160fc" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000007" },
+    "name": "Taller de Música Acústica",
+    "description": "Aprende a tocar guitarra y cajón para los tiempos de alabanza acústica.",
+    "tags": ["ensenanza", "evento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/207",
+    "section": "jovenes",
+    "userId": { "$oid": "650000000000000000000004" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000008" },
+    "name": "Grupo de Estudio Universitario",
+    "description": "Espacio de apoyo y técnicas de estudio para los que están en la facultad.",
+    "tags": ["ensenanza", "comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/208",
+    "section": "jovenes",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000009" },
+    "name": "Noche de Juegos de Mesa",
+    "description": "Trae tu juego favorito y preparate para un torneo de Catan y Uno.",
+    "tags": ["relaciones", "evento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/209",
+    "section": "jovenes",
+    "userId": { "$oid": "6aab4fcc70ee61c168adafe0" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000010" },
+    "name": "Voluntariado en Hogar de Niños",
+    "description": "Visita mensual para llevar juegos y merienda al hogar local.",
+    "tags": ["comunidad", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/210",
+    "section": "jovenes",
+    "userId": { "$oid": "6aaaf6c5d5f05a7bbb9160fc" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000011" },
+    "name": "Seminario de Comunicación Asertiva",
+    "description": "Claves para hablar, escuchar y resolver conflictos en el matrimonio.",
+    "tags": ["relaciones", "ensenanza"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/211",
+    "section": "matrimonios",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000012" },
+    "name": "Cena Romántica de Primavera",
+    "description": "Noche de gala exclusiva para parejas con cena de tres pasos y banda en vivo.",
+    "tags": ["evento", "relaciones"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/212",
+    "section": "matrimonios",
+    "userId": { "$oid": "6aaaf6c5d5f05a7bbb9160fc" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000013" },
+    "name": "Grupos de Apoyo Familiar",
+    "description": "Reuniones en casas para compartir experiencias y orar por las familias.",
+    "tags": ["relaciones", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/213",
+    "section": "matrimonios",
+    "userId": { "$oid": "6aab4fcc70ee61c168adafe0" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000014" },
+    "name": "Retiro: Renovando los Votos",
+    "description": "Fin de semana en las sierras diseñado para reconectar y fortalecer el compromiso.",
+    "tags": ["evento", "relaciones", "comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/214",
+    "section": "matrimonios",
+    "userId": { "$oid": "650000000000000000000004" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000015" },
+    "name": "Taller de Finanzas Familiares",
+    "description": "Cómo armar un presupuesto juntos y administrar la economía del hogar.",
+    "tags": ["ensenanza", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/215",
+    "section": "matrimonios",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000016" },
+    "name": "Introducción a la Biblia",
+    "description": "Curso básico para entender el contexto histórico y literario de las escrituras.",
+    "tags": ["ensenanza", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/216",
+    "section": "educacion",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000017" },
+    "name": "Liderazgo en Acción",
+    "description": "Formación intensiva de seis semanas para nuevos líderes de grupos pequeños.",
+    "tags": ["ensenanza", "comunidad", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/217",
+    "section": "educacion",
+    "userId": { "$oid": "6aab4fcc70ee61c168adafe0" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000018" },
+    "name": "Nuevos Materiales para Escuela Dominical",
+    "description": "Lanzamiento de las guías didácticas para niños de 3 a 12 años.",
+    "tags": ["ensenanza", "comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/218",
+    "section": "educacion",
+    "userId": { "$oid": "6aaaf6c5d5f05a7bbb9160fc" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000019" },
+    "name": "Capacitación de Maestros",
+    "description": "Pedagogía y dinámicas de grupo aplicadas a la educación cristiana.",
+    "tags": ["ensenanza", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/219",
+    "section": "educacion",
+    "userId": { "$oid": "650000000000000000000003" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000020" },
+    "name": "Seminario de Teología Práctica",
+    "description": "Cómo aplicar principios milenarios a los dilemas éticos del siglo XXI.",
+    "tags": ["ensenanza", "comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/220",
+    "section": "educacion",
+    "userId": { "$oid": "650000000000000000000004" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000021" },
+    "name": "Instalación del Nuevo Sistema de Sonido",
+    "description": "Renovación completa de consolas y parlantes para mejorar la acústica.",
+    "tags": ["tecnologia", "evento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/221",
+    "section": "multimedia",
+    "userId": { "$oid": "650000000000000000000004" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000022" },
+    "name": "Taller: Dominando OBS Studio",
+    "description": "Aprende a gestionar las cámaras, escenas y transiciones para el streaming.",
+    "tags": ["tecnologia", "ensenanza"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/222",
+    "section": "multimedia",
+    "userId": { "$oid": "6aab4fcc70ee61c168adafe0" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000023" },
+    "name": "Lanzamiento del Nuevo Sitio Web",
+    "description": "Descubre la nueva plataforma interactiva para ver los eventos y registrarte.",
+    "tags": ["tecnologia", "comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/223",
+    "section": "multimedia",
+    "userId": { "$oid": "6aaaf6c5d5f05a7bbb9160fc" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000024" },
+    "name": "Curso Básico de Edición de Video",
+    "description": "Introducción a Premiere Pro para crear resúmenes de nuestras actividades.",
+    "tags": ["tecnologia", "ensenanza", "crecimiento"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/224",
+    "section": "multimedia",
+    "userId": { "$oid": "650000000000000000000004" }
+  },
+  {
+    "_id": { "$oid": "660000000000000000000025" },
+    "name": "Redes Sociales y Evangelismo Digital",
+    "description": "Estrategias para usar Instagram y TikTok como herramientas de conexión.",
+    "tags": ["tecnologia", "comunidad"],
+    "link": "http://encuentroiglesia.com",
+    "img": "https://picsum.photos/400/225",
+    "section": "multimedia",
+    "userId": { "$oid": "6aab4fcc70ee61c168adafe0" }
+  }
+]

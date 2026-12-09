@@ -1,0 +1,41 @@
+[
+  {
+    "_id": { "$oid": "670000000000000000000001" },
+    "name": "Retiro de Jóvenes de Verano",
+    "description": "Tres días en las sierras con charlas, juegos, fogón y tiempo de oración.",
+    "fecha": { "$date": "2027-01-15T12:00:00.000Z" },
+    "lugar": "Casa de retiros Los Pinos, Córdoba",
+    "img": "https://picsum.photos/seed/retiro/600/400",
+    "userId": { "$oid": "650000000000000000000001" },
+    "creadoEn": { "$date": "2026-11-25T17:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "670000000000000000000002" },
+    "name": "Cena de Matrimonios",
+    "description": "Una noche para parejas con cena compartida y una charla sobre la vida en familia.",
+    "fecha": { "$date": "2026-12-12T23:30:00.000Z" },
+    "lugar": "Salón principal de la iglesia",
+    "img": "https://picsum.photos/seed/cena/600/400",
+    "userId": { "$oid": "650000000000000000000002" },
+    "creadoEn": { "$date": "2026-11-25T17:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "670000000000000000000003" },
+    "name": "Concierto de Navidad",
+    "description": "El coro y la banda de la iglesia presentan canciones de Navidad. La entrada es libre.",
+    "fecha": { "$date": "2026-12-20T23:00:00.000Z" },
+    "lugar": "Templo central",
+    "img": "https://picsum.photos/seed/navidad/600/400",
+    "userId": { "$oid": "650000000000000000000001" },
+    "creadoEn": { "$date": "2026-11-25T17:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "670000000000000000000004" },
+    "name": "Taller de Apoyo Escolar",
+    "description": "Voluntarios ayudan a chicos de primaria con las tareas de lectura y matemática.",
+    "fecha": { "$date": "2026-12-05T13:00:00.000Z" },
+    "lugar": "Aula 2 del edificio de educación",
+    "userId": { "$oid": "650000000000000000000003" },
+    "creadoEn": { "$date": "2026-11-25T17:00:00.000Z" }
+  }
+]
