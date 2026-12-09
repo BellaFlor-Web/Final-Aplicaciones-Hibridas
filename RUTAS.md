@@ -1,12 +1,64 @@
 # Rutas de la API, para comprobar
 
-La API está publicada en Vercel:
+## Link front-end (GitHub Pages)
 
-```
+https://bellaflor-web.github.io/Final-Aplicaciones-Hibridas/
+
+## Link back-end (Vercel)
+
 https://final-aplicaciones-hibridas-back.vercel.app
-```
 
-Son 27 rutas. Todo lo que figura acá se probó contra esa URL, no contra una copia local.
+## Enlaces que se abren con un click
+
+Estos muestran el JSON directamente en el navegador.
+
+**Publicaciones**
+
+- https://final-aplicaciones-hibridas-back.vercel.app/api/posts
+- https://final-aplicaciones-hibridas-back.vercel.app/api/posts?section=jovenes
+- https://final-aplicaciones-hibridas-back.vercel.app/api/posts/6b1870d6543268888d74e640
+
+**Eventos**
+
+- https://final-aplicaciones-hibridas-back.vercel.app/api/eventos
+- https://final-aplicaciones-hibridas-back.vercel.app/api/eventos?section=jovenes
+- https://final-aplicaciones-hibridas-back.vercel.app/api/eventos/6b1870d9543268888d74e654
+
+**Usuarios**
+
+- https://final-aplicaciones-hibridas-back.vercel.app/api/users/6b1870d5543268888d74e639
+- https://final-aplicaciones-hibridas-back.vercel.app/api/users/6b1870d5543268888d74e639/posts
+- https://final-aplicaciones-hibridas-back.vercel.app/api/users/6b1870d5543268888d74e639/eventos
+
+Las secciones son `general`, `jovenes`, `matrimonios`, `educacion` y `multimedia`.
+
+## Enlaces que al hacer click devuelven un error, y está bien
+
+No están rotos: o piden un token, que la barra de direcciones del navegador no manda, o solo
+existen para POST, y el navegador pide con GET. Se prueban con `curl` o Postman, como se explica
+más abajo.
+
+| Enlace | Responde | Por qué |
+| --- | --- | --- |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/auth/yo | `401` | Pide token |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/users | `401` | Pide token, y además ser administrador |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/posts/papelera | `401` | Pide token |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/posts/papelera/todas | `401` | Pide token de administrador |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/eventos/papelera | `401` | Pide token |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/eventos/papelera/todas | `401` | Pide token de administrador |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/auth/registro | `405` | Existe solo para POST. La cabecera `Allow` lo dice |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/auth/login | `405` | Existe solo para POST |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/eventos?section=noexiste | `400` | La sección no está en la lista |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/posts/esto-no-es-un-id | `400` | El id no tiene forma de ObjectId |
+| https://final-aplicaciones-hibridas-back.vercel.app/api/posts/000000000000000000000000 | `404` | El id es válido pero no hay nada con ese id |
+| https://final-aplicaciones-hibridas-back.vercel.app/ | `404` | La API no tiene nada en la raíz, solo rutas bajo `/api` |
+
+Los ids de los ejemplos son los del contenido que hay ahora. Si se vuelve a sembrar la base,
+cambian, pero las listas (`/api/posts`, `/api/eventos`) siguen sirviendo para sacar otros.
+
+## La lista completa
+
+Son 27 rutas. Todo lo que figura acá se probó contra la URL de Vercel, no contra una copia local.
 
 ## Antes de empezar
 
