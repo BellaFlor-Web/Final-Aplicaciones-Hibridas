@@ -95,6 +95,7 @@ Ejecute estos comandos en `front/`:
 
 ## Documentación
 
+- [`RUTAS.md`](RUTAS.md): las 27 rutas de la API con su URL completa de Vercel, quién puede llamar a cada una y qué responde, para comprobarlas.
 - [`back/README.md`](back/README.md): las rutas de la API.
 - [`AUTH.md`](AUTH.md): la autenticación con JWT.
 - [`DESIGN.md`](DESIGN.md): el sistema de diseño del front.
