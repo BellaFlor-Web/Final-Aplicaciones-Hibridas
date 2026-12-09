@@ -94,7 +94,12 @@ en `main.js`.
   antes del controlador. Si falla responde 400 con `{ message, errores: [{ campo, mensaje }] }`.
 - Toda respuesta de error del backend es `{ message }` (mas `errores` si la rechaza zod). Nunca
   `{ error }`. Una ruta que no existe responde 404 `{ message: "Ruta no encontrada" }` desde el
-  manejador del final de `back/main.js`.
+  manejador del final de `back/main.js`. Un camino que si existe pero con otro metodo responde
+  405 y la cabecera `Allow` con los metodos que acepta: el recurso esta, lo que no se puede es
+  pedirlo asi. Los metodos los deduce `metodosDe()` recorriendo las rutas ya declaradas en
+  `app.router`, no una tabla aparte, asi una ruta nueva queda cubierta sola y no hay dos listas
+  que se contradigan. Ese middleware va justo antes del 404, y solo lo alcanza un pedido que
+  ninguna ruta atendio.
 - Desnormalizacion del autor: cada post y cada evento guardan, ademas del `userId`, una copia
   del autor en `autor: { name, photo }`. Se escribe sola al crear, con `copiaDelAutor` de
   `services/autor.js`, que la lee de la base y no del token, porque el token puede tener el
